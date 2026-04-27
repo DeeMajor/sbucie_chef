@@ -14,7 +14,17 @@ const Schema = z.object({
   attendee_names: z.array(z.string().trim().min(1).max(80)),
 });
 
+function publicOrigin(req: NextRequest): string {
+  // Prefer explicit public site URL over req.url, which behind a reverse proxy
+  // can resolve to the internal upstream (e.g. localhost:3041) instead of the
+  // public domain.
+  return (process.env.NEXT_PUBLIC_SITE_URL ?? new URL(req.url).origin).replace(/\/$/, "");
+}
+
 export async function POST(req: NextRequest) {
+  const origin = publicOrigin(req);
+  const home = `${origin}/bloom-evolve`;
+
   const form = await req.formData();
   const parsed = Schema.safeParse({
     buyer_name: form.get("buyer_name"),
@@ -25,21 +35,21 @@ export async function POST(req: NextRequest) {
   });
 
   if (!parsed.success) {
-    return NextResponse.redirect(new URL("/?error=invalid", req.url), 303);
+    return NextResponse.redirect(`${home}?error=invalid#tickets`, 303);
   }
   if (parsed.data.attendee_names.length !== parsed.data.qty) {
-    return NextResponse.redirect(new URL("/?error=names", req.url), 303);
+    return NextResponse.redirect(`${home}?error=names#tickets`, 303);
   }
 
   const ev = await getEventBySlug(EVENT_SLUG);
   if (!ev || ev.price_cents <= 0) {
-    return NextResponse.redirect(new URL("/?error=closed", req.url), 303);
+    return NextResponse.redirect(`${home}?error=closed#tickets`, 303);
   }
 
   const inv = await getInventory(EVENT_SLUG);
   const remaining = inv?.remaining ?? ev.capacity;
   if (parsed.data.qty > remaining) {
-    return NextResponse.redirect(new URL("/?error=sold-out", req.url), 303);
+    return NextResponse.redirect(`${home}?error=sold-out#tickets`, 303);
   }
 
   const total_cents = ev.price_cents * parsed.data.qty;
@@ -67,10 +77,9 @@ export async function POST(req: NextRequest) {
     .single();
   if (orderErr || !order) {
     console.error("order insert failed", orderErr);
-    return NextResponse.redirect(new URL("/?error=server", req.url), 303);
+    return NextResponse.redirect(`${home}?error=server#tickets`, 303);
   }
 
-  const origin = new URL(req.url).origin;
   const callbackUrl = `${origin}/bloom-evolve/success`;
 
   // Multi-account split (when client has Paystack subaccount).
@@ -112,6 +121,6 @@ export async function POST(req: NextRequest) {
     return NextResponse.redirect(init.authorization_url, 303);
   } catch (err) {
     console.error("paystack init failed", err);
-    return NextResponse.redirect(new URL("/?error=server", req.url), 303);
+    return NextResponse.redirect(`${home}?error=server#tickets`, 303);
   }
 }
