@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" preserveAspectRatio="xMidYMid meet">
+  <!-- PLACEHOLDER LOGO. Replace public/logo.svg or public/logo.png with the real Chef Sbucie Hospitality logo asset. -->
+  <defs>
+    <style>
+      .display { font-family: 'Fraunces', 'Recoleta', Georgia, serif; font-weight: 600; fill: #a14a5e; }
+      .caps    { font-family: 'Cinzel', serif; font-weight: 500; fill: #7a6a5f; letter-spacing: 0.4em; }
+    </style>
+  </defs>
+  <text x="160" y="80" text-anchor="middle" class="display" font-size="62">Chef</text>
+  <text x="160" y="150" text-anchor="middle" class="display" font-size="68">Sbucie</text>
+  <line x1="100" y1="180" x2="220" y2="180" stroke="#c5a55a" stroke-width="0.8" />
+  <polygon points="160,178 164,184 160,190 156,184" fill="#c5a55a" />
+  <text x="160" y="215" text-anchor="middle" class="caps" font-size="14">HOSPITALITY</text>
+</svg>

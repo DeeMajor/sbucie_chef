@@ -18,7 +18,8 @@
     --text-light: #8A8A8A;
 
     --font-heading: 'Playfair Display', Georgia, serif;
-    --font-body: 'Raleway', 'Helvetica Neue', sans-serif;
+    --font-body: 'Inter', 'Helvetica Neue', system-ui, sans-serif;
+    --font-script: 'Dancing Script', cursive;
 
     --shadow-sm: 0 2px 8px rgba(0,0,0,0.08);
     --shadow-md: 0 4px 20px rgba(0,0,0,0.12);

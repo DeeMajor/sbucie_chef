@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chef Sbucie | Custom Cakes & Catering</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&family=Dancing+Script:wght@500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#hero" class="nav-logo">
+                <span class="logo-text">Chef Sbucie</span>
+            </a>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#services" class="nav-link">Services</a></li>
+                <li><a href="#gallery" class="nav-link">Gallery</a></li>
+                <li><a href="#testimonials" class="nav-link">Testimonials</a></li>
+                <li><a href="#contact" class="nav-link nav-cta">Book Now</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <p class="hero-subtitle">Bespoke Baking & Luxury Catering</p>
+            <h1 class="hero-title">Chef Sbucie</h1>
+            <div class="hero-divider">
+                <span class="divider-diamond"></span>
+            </div>
+            <p class="hero-description">Crafting unforgettable culinary experiences for your most cherished moments</p>
+            <div class="hero-buttons">
+                <a href="#services" class="btn btn-primary">Explore Services</a>
+                <a href="#contact" class="btn btn-outline">Get In Touch</a>
+            </div>
+        </div>
+        <div class="hero-scroll">
+            <span>Scroll</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about section" id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-image">
+                    <div class="image-frame">
+                        <div class="placeholder-img about-placeholder">
+                            <span>Chef Sbucie</span>
+                        </div>
+                    </div>
+                    <div class="image-accent"></div>
+                </div>
+                <div class="about-content">
+                    <p class="section-label">Our Story</p>
+                    <h2 class="section-title">A Passion for Perfection</h2>
+                    <div class="title-underline"></div>
+                    <p class="about-text">
+                        Chef Sbucie brings artistry and passion to every creation. With a dedication to quality
+                        ingredients and stunning presentation, each cake and catering spread is crafted to make
+                        your celebration truly extraordinary.
+                    </p>
+                    <p class="about-text">
+                        From elegant wedding cakes adorned with handcrafted details to lavish dessert tables
+                        that leave guests in awe, every piece tells a story of creativity, love, and culinary excellence.
+                    </p>
+                    <div class="about-stats">
+                        <div class="stat">
+                            <span class="stat-number">500+</span>
+                            <span class="stat-label">Events Catered</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">1000+</span>
+                            <span class="stat-label">Custom Cakes</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">5+</span>
+                            <span class="stat-label">Years of Excellence</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services section" id="services">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-label">What We Offer</p>
+                <h2 class="section-title">Our Services</h2>
+                <div class="title-underline center"></div>
+            </div>
+            <div class="services-grid">
+                <div class="service-card" data-animate>
+                    <div class="service-icon">
+                        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M32 8C32 8 12 20 12 36c0 8 4 14 10 17h20c6-3 10-9 10-17C52 20 32 8 32 8z" stroke="currentColor" stroke-width="2" fill="none"/>
+                            <path d="M22 53v3h20v-3" stroke="currentColor" stroke-width="2"/>
+                            <circle cx="32" cy="32" r="6" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                    </div>
+                    <h3 class="service-title">Custom Cakes</h3>
+                    <p class="service-description">
+                        Bespoke celebration cakes designed to match your vision — from elegant tiered
+                        wedding cakes to playful birthday creations with personalized monograms and details.
+                    </p>
+                </div>
+                <div class="service-card" data-animate>
+                    <div class="service-icon">
+                        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="8" y="24" width="48" height="28" rx="4" stroke="currentColor" stroke-width="2"/>
+                            <path d="M8 32h48" stroke="currentColor" stroke-width="2"/>
+                            <path d="M20 24V16a12 12 0 0 1 24 0v8" stroke="currentColor" stroke-width="2"/>
+                            <circle cx="32" cy="42" r="4" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                    </div>
+                    <h3 class="service-title">Dessert Tables</h3>
+                    <p class="service-description">
+                        Stunning dessert spreads featuring cupcakes, chocolates, donuts, macarons,
+                        and artisanal treats — beautifully styled to elevate any event.
+                    </p>
+                </div>
+                <div class="service-card" data-animate>
+                    <div class="service-icon">
+                        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <ellipse cx="32" cy="40" rx="24" ry="8" stroke="currentColor" stroke-width="2"/>
+                            <path d="M8 40v6c0 4.4 10.7 8 24 8s24-3.6 24-8v-6" stroke="currentColor" stroke-width="2"/>
+                            <path d="M20 16l4 24M44 16l-4 24M32 12v28" stroke="currentColor" stroke-width="2"/>
+                            <circle cx="20" cy="14" r="3" stroke="currentColor" stroke-width="2"/>
+                            <circle cx="44" cy="14" r="3" stroke="currentColor" stroke-width="2"/>
+                            <circle cx="32" cy="10" r="3" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                    </div>
+                    <h3 class="service-title">Event Catering</h3>
+                    <p class="service-description">
+                        Full-service catering with grazing tables, fruit arrangements, and savoury platters
+                        — perfect for weddings, corporate events, and private celebrations.
+                    </p>
+                </div>
+                <div class="service-card" data-animate>
+                    <div class="service-icon">
+                        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="12" y="8" width="40" height="48" rx="4" stroke="currentColor" stroke-width="2"/>
+                            <path d="M20 20h24M20 28h24M20 36h16" stroke="currentColor" stroke-width="2"/>
+                            <path d="M36 44l6 6 10-10" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                    </div>
+                    <h3 class="service-title">Branded Merchandise</h3>
+                    <p class="service-description">
+                        Premium Chef Sbucie branded aprons, apparel, and accessories —
+                        perfect for gifting or representing the brand you love.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery section" id="gallery">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-label">Our Portfolio</p>
+                <h2 class="section-title">Recent Creations</h2>
+                <div class="title-underline center"></div>
+            </div>
+            <div class="gallery-filters">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="cakes">Cakes</button>
+                <button class="filter-btn" data-filter="desserts">Desserts</button>
+                <button class="filter-btn" data-filter="events">Events</button>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item" data-category="cakes">
+                    <div class="placeholder-img gallery-placeholder gold">
+                        <span>Wedding Cake</span>
+                    </div>
+                    <div class="gallery-overlay">
+                        <h4>Elegant Wedding Cake</h4>
+                        <p>Custom tiered design</p>
+                    </div>
+                </div>
+                <div class="gallery-item tall" data-category="desserts">
+                    <div class="placeholder-img gallery-placeholder rose">
+                        <span>Dessert Table</span>
+                    </div>
+                    <div class="gallery-overlay">
+                        <h4>Luxury Dessert Spread</h4>
+                        <p>Cupcakes, chocolates & more</p>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="cakes">
+                    <div class="placeholder-img gallery-placeholder dark">
+                        <span>Monogram Cake</span>
+                    </div>
+                    <div class="gallery-overlay">
+                        <h4>Monogram Celebration</h4>
+                        <p>Personalized initial cakes</p>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="events">
+                    <div class="placeholder-img gallery-placeholder cream">
+                        <span>Grazing Table</span>
+                    </div>
+                    <div class="gallery-overlay">
+                        <h4>Gourmet Grazing Table</h4>
+                        <p>Fresh fruits & savoury bites</p>
+                    </div>
+                </div>
+                <div class="gallery-item tall" data-category="cakes">
+                    <div class="placeholder-img gallery-placeholder burgundy">
+                        <span>Birthday Cake</span>
+                    </div>
+                    <div class="gallery-overlay">
+                        <h4>Milestone Birthday Cake</h4>
+                        <p>Custom themed design</p>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="desserts">
+                    <div class="placeholder-img gallery-placeholder gold">
+                        <span>Chocolate Truffles</span>
+                    </div>
+                    <div class="gallery-overlay">
+                        <h4>Artisan Chocolates</h4>
+                        <p>Handcrafted truffles</p>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="events">
+                    <div class="placeholder-img gallery-placeholder rose">
+                        <span>Christmas Spread</span>
+                    </div>
+                    <div class="gallery-overlay">
+                        <h4>Holiday Catering</h4>
+                        <p>Seasonal celebration</p>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="desserts">
+                    <div class="placeholder-img gallery-placeholder dark">
+                        <span>Donut Display</span>
+                    </div>
+                    <div class="gallery-overlay">
+                        <h4>Gourmet Donuts</h4>
+                        <p>Custom decorated treats</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials section" id="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-label">Client Love</p>
+                <h2 class="section-title">What Our Clients Say</h2>
+                <div class="title-underline center"></div>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                    <p class="testimonial-text">
+                        "Chef Sbucie made our wedding day absolutely magical. The cake was a masterpiece
+                        and the dessert table had our guests talking for weeks!"
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">T</div>
+                        <div>
+                            <p class="author-name">Thandi M.</p>
+                            <p class="author-event">Wedding, 2025</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                    <p class="testimonial-text">
+                        "The attention to detail is unmatched. Every single element was perfect —
+                        from the flavour to the presentation. Truly a culinary artist."
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">S</div>
+                        <div>
+                            <p class="author-name">Sipho K.</p>
+                            <p class="author-event">Corporate Event, 2025</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                    <p class="testimonial-text">
+                        "I've ordered three birthday cakes now and each one has been more incredible
+                        than the last. Chef Sbucie is my go-to for every celebration!"
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">N</div>
+                        <div>
+                            <p class="author-name">Naledi P.</p>
+                            <p class="author-event">Birthday Celebration, 2026</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="cta-overlay"></div>
+        <div class="container">
+            <div class="cta-content">
+                <h2>Now Booking for 2026</h2>
+                <p>Secure your date for weddings, celebrations, and corporate events</p>
+                <a href="#contact" class="btn btn-primary btn-lg">Reserve Your Date</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact section" id="contact">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-label">Let's Connect</p>
+                <h2 class="section-title">Get In Touch</h2>
+                <div class="title-underline center"></div>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3>Ready to create something beautiful?</h3>
+                    <p>Tell us about your event and let's bring your vision to life.</p>
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="contact-label">Phone</p>
+                                <p class="contact-value">Available on request</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                                    <polyline points="22,6 12,13 2,6"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="contact-label">Email</p>
+                                <p class="contact-value">hello@sbuciechef.net</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/>
+                                    <circle cx="12" cy="10" r="3"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="contact-label">Location</p>
+                                <p class="contact-value">South Africa</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="social-links">
+                        <a href="#" class="social-link" aria-label="Instagram">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="2" y="2" width="20" height="20" rx="5"/>
+                                <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/>
+                                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Facebook">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="social-link" aria-label="TikTok">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M9 12a4 4 0 104 4V4a5 5 0 005 5"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                <form class="contact-form" id="contactForm">
+                    <div class="form-group">
+                        <input type="text" id="name" placeholder="Your Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="email" placeholder="Your Email" required>
+                    </div>
+                    <div class="form-group">
+                        <select id="service" required>
+                            <option value="" disabled selected>Select a Service</option>
+                            <option value="custom-cake">Custom Cake</option>
+                            <option value="dessert-table">Dessert Table</option>
+                            <option value="event-catering">Event Catering</option>
+                            <option value="merchandise">Merchandise</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <input type="date" id="eventDate" placeholder="Event Date">
+                    </div>
+                    <div class="form-group">
+                        <textarea id="message" rows="4" placeholder="Tell us about your event..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">Send Enquiry</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <span class="logo-text">Chef Sbucie</span>
+                    <p>Crafting sweet memories, one creation at a time.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#about">About</a>
+                    <a href="#services">Services</a>
+                    <a href="#gallery">Gallery</a>
+                    <a href="#contact">Contact</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Chef Sbucie. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

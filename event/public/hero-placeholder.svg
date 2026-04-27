@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 2000" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <!-- Warm vignette: cream-peach center → dusty rose mid → deep burgundy edges -->
+    <radialGradient id="vignette" cx="50%" cy="38%" r="78%">
+      <stop offset="0%"  stop-color="#f6dccd"/>
+      <stop offset="22%" stop-color="#e4a89f"/>
+      <stop offset="48%" stop-color="#a14a5e"/>
+      <stop offset="78%" stop-color="#5a1a22"/>
+      <stop offset="100%" stop-color="#1a0a0e"/>
+    </radialGradient>
+
+    <!-- Stage gradient overlay: warmth on top, depth on bottom -->
+    <linearGradient id="stage" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%"  stop-color="#fdf6ef" stop-opacity="0.18"/>
+      <stop offset="50%" stop-color="#000"    stop-opacity="0"/>
+      <stop offset="100%" stop-color="#000"   stop-opacity="0.55"/>
+    </linearGradient>
+
+    <!-- Soft bokeh light -->
+    <radialGradient id="bokeh-warm">
+      <stop offset="0%"  stop-color="#fff2dc" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#fff2dc" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="bokeh-rose">
+      <stop offset="0%"  stop-color="#e8b4bc" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#e8b4bc" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="bokeh-gold">
+      <stop offset="0%"  stop-color="#c5a55a" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#c5a55a" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Film grain via SVG turbulence -->
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix values="0 0 0 0 0
+                             0 0 0 0 0
+                             0 0 0 0 0
+                             0 0 0 0.18 0"/>
+    </filter>
+
+    <!-- Decorative gold petal flourish -->
+    <g id="petal">
+      <path d="M0 0 C 6 -2, 14 -10, 16 -22 C 10 -16, 4 -8, 0 0 Z"
+            fill="#c5a55a" opacity="0.6"/>
+    </g>
+  </defs>
+
+  <!-- Base vignette -->
+  <rect width="1600" height="2000" fill="url(#vignette)"/>
+
+  <!-- Stage gradient -->
+  <rect width="1600" height="2000" fill="url(#stage)"/>
+
+  <!-- Bokeh orbs scattered (light pinpoints) -->
+  <g>
+    <circle cx="280"  cy="320"  r="320" fill="url(#bokeh-warm)"/>
+    <circle cx="1320" cy="220"  r="280" fill="url(#bokeh-rose)"/>
+    <circle cx="1100" cy="900"  r="380" fill="url(#bokeh-warm)" opacity="0.7"/>
+    <circle cx="380"  cy="1200" r="300" fill="url(#bokeh-rose)" opacity="0.7"/>
+    <circle cx="1280" cy="1620" r="340" fill="url(#bokeh-gold)"/>
+    <circle cx="220"  cy="1780" r="240" fill="url(#bokeh-warm)" opacity="0.55"/>
+  </g>
+
+  <!-- Sparse gold dust pinpoints (champagne fizz) -->
+  <g fill="#c5a55a" opacity="0.85">
+    <circle cx="180" cy="540" r="2.4"/>
+    <circle cx="420" cy="710" r="1.8"/>
+    <circle cx="640" cy="380" r="2.2"/>
+    <circle cx="980" cy="500" r="1.6"/>
+    <circle cx="1240" cy="420" r="2.6"/>
+    <circle cx="1460" cy="640" r="2"/>
+    <circle cx="320" cy="980" r="1.6"/>
+    <circle cx="780" cy="1080" r="2.2"/>
+    <circle cx="1180" cy="1240" r="1.8"/>
+    <circle cx="1480" cy="1320" r="2.4"/>
+    <circle cx="240" cy="1480" r="1.8"/>
+    <circle cx="540" cy="1660" r="2.2"/>
+    <circle cx="900" cy="1740" r="2"/>
+    <circle cx="1340" cy="1860" r="2.6"/>
+    <circle cx="160" cy="220" r="2"/>
+    <circle cx="1500" cy="1020" r="1.6"/>
+  </g>
+
+  <!-- Decorative gold petals (filigree, very faint) -->
+  <g opacity="0.45">
+    <use href="#petal" transform="translate(80 1900) rotate(-30) scale(2.4)"/>
+    <use href="#petal" transform="translate(1520 80) rotate(160) scale(2.2)"/>
+    <use href="#petal" transform="translate(1480 1820) rotate(20) scale(1.8)"/>
+    <use href="#petal" transform="translate(120 120) rotate(-160) scale(1.8)"/>
+  </g>
+
+  <!-- Subtle horizontal film scanlines -->
+  <g stroke="#000" stroke-opacity="0.05" stroke-width="1">
+    <line x1="0" y1="200"  x2="1600" y2="208"/>
+    <line x1="0" y1="540"  x2="1600" y2="548"/>
+    <line x1="0" y1="940"  x2="1600" y2="948"/>
+    <line x1="0" y1="1340" x2="1600" y2="1348"/>
+    <line x1="0" y1="1780" x2="1600" y2="1788"/>
+  </g>
+
+  <!-- Film grain pass on top (subtle) -->
+  <rect width="1600" height="2000" filter="url(#grain)" opacity="0.55"/>
+</svg>
