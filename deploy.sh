@@ -21,7 +21,7 @@ REPO_URL="https://github.com/DeeMajor/sbucie_chef.git"
 SITE_NAME="chefsbucie"
 SITE_DIR="/var/www/${SITE_NAME}"
 EVENT_DIR="${SITE_DIR}/event"
-EVENT_PORT="3001"
+EVENT_PORT="3041"
 PM2_NAME="bloom-evolve"
 NGINX_CONF="/etc/nginx/sites-available/${SITE_NAME}"
 DOMAIN=""
@@ -72,6 +72,10 @@ info "Site mode:  $([[ "${FULL_SITE}" == true ]] && echo "FULL marketing site" |
 echo ""
 
 # --- STEP 1: Clone or pull the repo ---
+# git refuses to operate on a repo owned by another user (e.g. www-data).
+# Mark the site dir as a safe directory for git's current user.
+git config --global --add safe.directory "${SITE_DIR}" 2>/dev/null || true
+
 if [[ -d "${SITE_DIR}/.git" ]]; then
     info "Site directory exists, pulling latest changes..."
     cd "${SITE_DIR}"
