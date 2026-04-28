@@ -2,11 +2,13 @@
 
 import { useState } from "react";
 import { formatZAR } from "@/lib/format";
+import { applyBulkDiscount, BULK_DISCOUNT_CENTS, BULK_MIN_QTY } from "@/lib/discount";
 
 type Props = { priceCents: number; max: number };
 
 export function CheckoutForm({ priceCents, max }: Props) {
   const [qty, setQty] = useState(1);
+  const totals = applyBulkDiscount(priceCents, qty);
 
   return (
     <form
@@ -51,14 +53,35 @@ export function CheckoutForm({ priceCents, max }: Props) {
         <p className="text-[11px] text-muted">Each guest gets their own QR ticket personalised with this name.</p>
       </div>
 
+      {totals.applies ? (
+        <div className="rounded-xl bg-cream/70 border border-gold/30 px-4 py-3 text-sm space-y-1">
+          <div className="flex justify-between text-ink/70">
+            <span>{qty} × {formatZAR(priceCents)}</span>
+            <span>{formatZAR(totals.subtotal_cents)}</span>
+          </div>
+          <div className="flex justify-between text-rose-deep">
+            <span>Bulk discount (2+)</span>
+            <span>− {formatZAR(totals.discount_cents)}</span>
+          </div>
+          <div className="flex justify-between font-display text-ink text-base pt-1 border-t border-gold/20">
+            <span>Total</span>
+            <span>{formatZAR(totals.total_cents)}</span>
+          </div>
+        </div>
+      ) : qty === 1 && BULK_MIN_QTY === 2 ? (
+        <p className="text-xs text-muted text-center">
+          Add a second guest to save {formatZAR(BULK_DISCOUNT_CENTS)}.
+        </p>
+      ) : null}
+
       <button
         type="submit"
         className="w-full rounded-full bg-rose-deep py-4 text-white font-medium tracking-wide hover:bg-rose transition shadow-lg shadow-rose-deep/20"
       >
-        Continue to checkout · {formatZAR(priceCents * qty)}
+        Continue to payment · {formatZAR(totals.total_cents)}
       </button>
       <p className="text-xs text-muted text-center">
-        Payment processed by Stripe. Tickets emailed instantly after payment.
+        Payment by EFT. Tickets emailed once payment is confirmed.
       </p>
     </form>
   );
