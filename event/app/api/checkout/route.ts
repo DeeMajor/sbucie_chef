@@ -3,6 +3,7 @@ import { z } from "zod";
 import { buildCheckoutFields, newPaymentId, processUrl } from "@/lib/payfast";
 import { getEventBySlug, getInventory, supabaseAdmin } from "@/lib/supabase";
 import { resolveBps, splitFee } from "@/lib/fee";
+import { applyBulkDiscount } from "@/lib/discount";
 
 const EVENT_SLUG = process.env.NEXT_PUBLIC_EVENT_SLUG ?? "bloom-evolve";
 
@@ -49,7 +50,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.redirect(`${home}?error=sold-out#tickets`, 303);
   }
 
-  const total_cents = ev.price_cents * parsed.data.qty;
+  const { total_cents } = applyBulkDiscount(ev.price_cents, parsed.data.qty);
   const fee = splitFee(total_cents, resolveBps(ev.dev_fee_bps));
   const reference = newPaymentId();
 

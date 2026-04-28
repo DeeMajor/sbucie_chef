@@ -23,9 +23,13 @@ export default async function PayByEft({ searchParams }: Props) {
   const accountName = process.env.EFT_ACCOUNT_NAME ?? "Chef Sbucie Hospitality";
   const accountNumber = process.env.EFT_ACCOUNT_NUMBER ?? "—";
   const branch = process.env.EFT_BRANCH_CODE ?? "—";
-  const prefix = process.env.EFT_REFERENCE_PREFIX ?? "BLOOM";
-  const contact = process.env.EFT_NOTE_EMAIL ?? "tickets@sbuciechef.net";
-  const ourRef = `${prefix}-${ref.slice(-8).toUpperCase()}`;
+  const prefix = process.env.EFT_REFERENCE_PREFIX ?? "Bloom";
+  const contact = process.env.EFT_NOTE_EMAIL ?? "chef_sbucie@icloud.com";
+  // Buyer-facing reference: "Bloom <FirstName>" — easy to type at the bank.
+  // Server-side we still match orders by gateway_reference, so any minor
+  // typing variation by the buyer is not a hard match — admin reconciles on POP.
+  const firstName = (order.buyer_name ?? "").trim().split(/\s+/)[0] ?? "";
+  const ourRef = firstName ? `${prefix} ${firstName}` : prefix;
 
   const isPaid = order.status === "paid";
 

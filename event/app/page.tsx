@@ -10,6 +10,56 @@ import { Logo } from "./_components/logo";
 const EVENT_SLUG = process.env.NEXT_PUBLIC_EVENT_SLUG ?? "bloom-evolve";
 const VENUE_QUERY = "13 Hillfold Road, Hillcrest, KwaZulu-Natal, South Africa";
 
+type ItineraryItem = { time: string; title: string; detail?: string };
+
+const ITINERARY: ItineraryItem[] = [
+  {
+    time: "10:00 — 11:00",
+    title: "Welcome drinks & canapés",
+    detail: "DJ sets the tone. Greet, gather, settle in.",
+  },
+  {
+    time: "11:00 — 12:00",
+    title: "Mercedes-Benz luxury drives",
+    detail: "Take a turn behind the wheel. Valid driver's licence required.",
+  },
+  {
+    time: "12:00",
+    title: "Main show opens",
+    detail: "MC Khulekani Mbambo welcomes the room.",
+  },
+  {
+    time: "12:30",
+    title: "First guest talk",
+  },
+  {
+    time: "13:00",
+    title: "Second guest talk",
+    detail: "Followed by a 30-minute live music act.",
+  },
+  {
+    time: "13:30 — 14:30",
+    title: "Mains served",
+    detail:
+      "Chef Sbucie & Thabang introduce the menu and Inverroche pairings. Live music continues.",
+  },
+  {
+    time: "15:00 — 15:30",
+    title: "Sip & decorate · G.H. Mumm",
+    detail: "A hands-on moment with Chef Sbucie.",
+  },
+  {
+    time: "15:30",
+    title: "Toast & thank you",
+    detail: "From Chef Sbucie.",
+  },
+  {
+    time: "15:30 — 16:00",
+    title: "Dessert · DJ · dance",
+    detail: "Up-tempo close. Photographs, laughter, send-off.",
+  },
+];
+
 export const dynamic = "force-dynamic";
 
 export default async function Page() {
@@ -45,72 +95,59 @@ export default async function Page() {
       <SectionTabs />
 
       <Section id="about" eyebrow="The Experience">
-        <PullQuote>
-          A day where she is the centre of everything — pampered, celebrated, poured into.
-        </PullQuote>
-        <div className="mt-16 grid lg:grid-cols-[1fr_1.4fr] gap-12 lg:gap-20 items-start">
-          <h2 className="font-display text-rose-deep text-4xl sm:text-5xl leading-[1.05]">
-            A Mother&apos;s Day, refined.
-          </h2>
-          <div className="space-y-6 text-ink/75 text-[17px] leading-[1.85] font-light">
-            <p>
-              Bloom &amp; Evolve gathers an intimate circle of mothers in Hillcrest for a curated
-              afternoon by Chef Sbucie Hospitality — three considered courses, a live band, an
-              on-site massage, a luxury Mercedes-Benz test drive, and surprise guest speakers
-              chosen to lift her up.
-            </p>
-            <p>
-              Doors open at 10:00. Seating is limited so each guest receives the level of care
-              this day demands. Dress to feel beautiful. Soft pastels, florals, and your
-              favourite hat all welcome.
-            </p>
-          </div>
+        <div className="max-w-3xl space-y-6 text-ink/75 text-[17px] sm:text-[19px] leading-[1.85] font-light">
+          <p>
+            A Mother&apos;s Day-inspired experience designed to celebrate mothers across all
+            ages by offering them a premium, memorable, and intentional space to connect,
+            be pampered, and bond with their loved ones.
+          </p>
+          <p>
+            Our concept goes beyond traditional celebrations — an immersive afternoon where
+            mothers feel seen, valued, and appreciated in a refined, luxury setting.
+          </p>
         </div>
       </Section>
 
-      <DarkSection id="highlights" eyebrow="The Day, in Detail">
+      <DarkSection id="highlights" eyebrow="Itinerary">
         <h2 className="font-display text-cream text-5xl sm:text-7xl leading-[1] max-w-3xl">
-          Eight moments,
+          The afternoon,
           <br />
-          one afternoon.
+          hour by hour.
         </h2>
-        <ul className="mt-16 grid sm:grid-cols-2 gap-x-12 gap-y-8 max-w-4xl">
-          {[
-            { n: "01", t: "Three-course meal", d: "A seasonal menu by Chef Sbucie" },
-            { n: "02", t: "Live band", d: "Soulful afternoon performance" },
-            { n: "03", t: "On-site massage", d: "Twenty pampering minutes" },
-            { n: "04", t: "Mercedes-Benz", d: "Luxury test drive experience" },
-            { n: "05", t: "G.H. Mumm pour", d: "Welcome glass on arrival" },
-            { n: "06", t: "Inverroche", d: "Curated tasting moment" },
-            { n: "07", t: "Surprise speakers", d: "Voices chosen to inspire" },
-            { n: "08", t: "Parting gift", d: "A keepsake personally signed" },
-          ].map((it) => (
-            <li key={it.n} className="border-t border-cream/15 pt-4 group">
-              <div className="flex items-baseline gap-4">
-                <span className="font-caps text-gold/80 text-[11px] tracking-[0.32em]">
-                  {it.n}
-                </span>
-                <div>
-                  <p className="font-display text-cream text-2xl">{it.t}</p>
-                  <p className="text-cream/55 text-sm mt-1 font-light">{it.d}</p>
-                </div>
+
+        <p className="mt-8 text-cream/60 text-[14px] leading-relaxed font-light max-w-xl">
+          On-site massages by Indoni Beauty Salon are available throughout the morning —
+          slip away whenever it suits you.
+        </p>
+
+        <ol className="mt-16 space-y-8 max-w-4xl">
+          {ITINERARY.map((it) => (
+            <li
+              key={it.time + it.title}
+              className="grid grid-cols-[120px_1fr] sm:grid-cols-[160px_1fr] gap-6 sm:gap-10 border-t border-cream/15 pt-6"
+            >
+              <span className="font-caps text-gold text-[11px] sm:text-[12px] tracking-[0.32em] pt-1">
+                {it.time}
+              </span>
+              <div>
+                <p className="font-display text-cream text-2xl sm:text-3xl leading-tight">
+                  {it.title}
+                </p>
+                {it.detail ? (
+                  <p className="text-cream/60 text-[14px] sm:text-[15px] mt-2 font-light leading-relaxed">
+                    {it.detail}
+                  </p>
+                ) : null}
               </div>
             </li>
           ))}
-        </ul>
+        </ol>
 
         <div className="mt-20">
           <p className="font-caps text-gold/80 text-[10px] tracking-[0.45em] uppercase">
             Proudly partnered with
           </p>
-          <div className="mt-6 flex flex-wrap items-center gap-x-12 gap-y-4">
-            {["Mercedes-Benz", "Inverroche", "G.H. Mumm"].map((p, i) => (
-              <span key={p} className="flex items-center gap-x-12">
-                <span className="font-display text-cream/90 text-3xl sm:text-4xl">{p}</span>
-                {i < 2 ? <span aria-hidden className="text-gold/70 text-2xl">·</span> : null}
-              </span>
-            ))}
-          </div>
+          <PartnerEmblems variant="dark" />
         </div>
       </DarkSection>
 
@@ -175,11 +212,18 @@ export default async function Page() {
           <h2 className="font-display text-rose-deep text-5xl sm:text-7xl leading-[1] mb-8">
             You deserve this.
           </h2>
-          <p className="text-ink/65 text-[15px] mb-12 font-light">
+          <p className="text-ink/65 text-[15px] mb-2 font-light">
             {priceSet
               ? `${formatZAR(ev.price_cents)} per guest`
               : "Pricing announcement imminent."}
           </p>
+          {priceSet ? (
+            <p className="text-rose-deep/80 text-[12px] tracking-[0.25em] uppercase mb-12">
+              Buy 2 or more — R200 off
+            </p>
+          ) : (
+            <div className="mb-12" />
+          )}
           {soldOut ? (
             <SoldOutCard />
           ) : priceSet ? (
@@ -438,13 +482,53 @@ function DarkSection({
   );
 }
 
-function PullQuote({ children }: { children: React.ReactNode }) {
+type Partner = { name: string; src?: string; w?: string; hideName?: boolean };
+
+const PARTNERS: Partner[] = [
+  { name: "Mercedes-Benz", src: "/bloom-evolve/partners/mercedes.svg", w: "h-12 sm:h-14" },
+  { name: "Inverroche", src: "/bloom-evolve/partners/inverroche.svg", w: "h-10 sm:h-12" },
+  { name: "G.H. Mumm", src: "/bloom-evolve/partners/mumm.svg", w: "h-10 sm:h-12", hideName: true },
+];
+
+function PartnerEmblems({ variant = "light" }: { variant?: "light" | "dark" }) {
+  const isDark = variant === "dark";
+  const imgFilter = isDark
+    ? "brightness(0) invert(1) opacity(0.92)"
+    : "brightness(0) opacity(0.85)";
+  const nameCls = isDark
+    ? "font-display text-cream/90 text-2xl sm:text-3xl"
+    : "font-display text-ink text-2xl sm:text-3xl";
+  const dotCls = isDark ? "text-gold/70" : "text-gold/60";
   return (
-    <blockquote className="font-display text-rose-deep text-3xl sm:text-5xl leading-[1.15] max-w-4xl">
-      &ldquo;{children}&rdquo;
-    </blockquote>
+    <div className="mt-6 flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-start gap-y-10 sm:gap-x-16">
+      {PARTNERS.map((p, i) => (
+        <span
+          key={p.name}
+          className="flex flex-col sm:flex-row items-center gap-y-10 sm:gap-y-0 sm:gap-x-16"
+        >
+          <span className="flex flex-col items-center gap-3" title={p.name}>
+            {p.src ? (
+              /* eslint-disable-next-line @next/next/no-img-element */
+              <img
+                src={p.src}
+                alt={p.name}
+                className={`${p.w ?? "h-12"} w-auto object-contain`}
+                style={{ filter: imgFilter }}
+              />
+            ) : null}
+            {p.hideName ? null : <span className={nameCls}>{p.name}</span>}
+          </span>
+          {i < PARTNERS.length - 1 ? (
+            <span aria-hidden className={`hidden sm:inline ${dotCls} text-2xl`}>
+              ·
+            </span>
+          ) : null}
+        </span>
+      ))}
+    </div>
   );
 }
+
 
 /* ──────────────────── PEOPLE / POLICY / FOOTER ──────────────────── */
 
@@ -458,7 +542,7 @@ function PolicySection() {
             In the unlikely case the event is cancelled by the organiser, ticket holders will
             receive a full refund within 14 working days.
           </p>
-          <p>Email tickets@sbuciechef.net for any name changes or transfers.</p>
+          <p>Email chef_sbucie@icloud.com for any name changes or transfers.</p>
         </PolicyDetail>
         <PolicyDetail title="What to bring & dress code">
           <p>Smart elegant — soft pastels, florals, hats encouraged.</p>
