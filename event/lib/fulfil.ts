@@ -7,7 +7,7 @@ import { formatEventDate } from "@/lib/format";
  * Issue tickets + send email for a paid order.
  * Idempotent on ticket issuance (status='paid' guard).
  * Email retried on every call until email_sent_at is set.
- * Called from both Paystack webhook AND success page fallback.
+ * Called from PayFast ITN AND admin manual mark-paid.
  */
 export async function fulfilOrder(reference: string, paidAt?: string | null): Promise<void> {
   const sb = supabaseAdmin();
@@ -15,7 +15,7 @@ export async function fulfilOrder(reference: string, paidAt?: string | null): Pr
   const { data: order, error: orderErr } = await sb
     .from("orders")
     .select("id, event_id, status, qty, buyer_email, buyer_name, attendee_names, email_sent_at")
-    .eq("paystack_reference", reference)
+    .eq("gateway_reference", reference)
     .single();
   if (orderErr || !order) throw orderErr ?? new Error("order not found for reference");
 

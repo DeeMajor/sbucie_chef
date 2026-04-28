@@ -11,9 +11,9 @@
   --color-ink: #2c2724;
   --color-muted: #7a6a5f;
 
-  --font-display: var(--font-display), "Fraunces", Georgia, serif;
-  --font-caps: var(--font-caps), "Cinzel", "Fraunces", serif;
-  --font-script: var(--font-script), "Pinyon Script", cursive;
+  --font-display: var(--font-display), "Playfair Display", Georgia, serif;
+  --font-caps: var(--font-sans), "Inter", system-ui, sans-serif;
+  --font-script: var(--font-display), "Playfair Display", Georgia, serif;
   --font-sans: var(--font-sans), system-ui, sans-serif;
 }
 

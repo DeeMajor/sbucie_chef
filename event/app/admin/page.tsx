@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import { isAdmin, clearAdminCookie } from "@/lib/admin-auth";
 import { supabaseAdmin, getEventBySlug, getInventory } from "@/lib/supabase";
 import { formatZAR, formatEventDate } from "@/lib/format";
+import { fulfilOrder } from "@/lib/fulfil";
 
 const EVENT_SLUG = process.env.NEXT_PUBLIC_EVENT_SLUG ?? "bloom-evolve";
 
@@ -19,6 +20,7 @@ type OrderRow = {
   status: string;
   created_at: string;
   paid_at: string | null;
+  gateway_reference: string | null;
 };
 
 type PayoutRow = {
@@ -43,7 +45,7 @@ export default async function AdminDashboard() {
     sb
       .from("orders")
       .select(
-        "id, buyer_name, buyer_email, buyer_phone, qty, total_cents, dev_fee_cents, client_net_cents, status, created_at, paid_at",
+        "id, buyer_name, buyer_email, buyer_phone, qty, total_cents, dev_fee_cents, client_net_cents, status, created_at, paid_at, gateway_reference",
       )
       .eq("event_id", ev.id)
       .order("created_at", { ascending: false })
@@ -116,6 +118,19 @@ export default async function AdminDashboard() {
       reference,
       note,
     });
+    redirect("/admin");
+  }
+
+  async function markOrderPaid(formData: FormData) {
+    "use server";
+    if (!(await isAdmin())) redirect("/admin/login");
+    const reference = String(formData.get("reference") ?? "").trim();
+    if (!reference) return;
+    try {
+      await fulfilOrder(reference, new Date().toISOString());
+    } catch (e) {
+      console.error("[admin] markOrderPaid failed", e);
+    }
     redirect("/admin");
   }
 
@@ -220,12 +235,13 @@ export default async function AdminDashboard() {
                 <Th className="text-right">Dev fee</Th>
                 <Th className="text-right">Client net</Th>
                 <Th>Status</Th>
+                <Th>{""}</Th>
               </tr>
             </thead>
             <tbody>
               {orders.length === 0 ? (
                 <tr>
-                  <td colSpan={8} className="px-4 py-12 text-center text-muted">
+                  <td colSpan={9} className="px-4 py-12 text-center text-muted">
                     No orders yet.
                   </td>
                 </tr>
@@ -246,6 +262,20 @@ export default async function AdminDashboard() {
                     <Td className="text-right">{formatZAR(o.client_net_cents)}</Td>
                     <Td>
                       <StatusPill status={o.status} />
+                    </Td>
+                    <Td className="text-right">
+                      {o.status !== "paid" && o.gateway_reference ? (
+                        <form action={markOrderPaid} className="inline">
+                          <input type="hidden" name="reference" value={o.gateway_reference} />
+                          <button
+                            type="submit"
+                            className="rounded-full bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-1 text-[10px] tracking-[0.18em] uppercase"
+                            title="Issue tickets + send email"
+                          >
+                            Mark paid
+                          </button>
+                        </form>
+                      ) : null}
                     </Td>
                   </tr>
                 ))

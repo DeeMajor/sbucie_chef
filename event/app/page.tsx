@@ -8,7 +8,7 @@ import { CinematicNav } from "./_components/cinematic-nav";
 import { Logo } from "./_components/logo";
 
 const EVENT_SLUG = process.env.NEXT_PUBLIC_EVENT_SLUG ?? "bloom-evolve";
-const VENUE_QUERY = "Hillcrest, KwaZulu-Natal, South Africa";
+const VENUE_QUERY = "13 Hillfold Road, Hillcrest, KwaZulu-Natal, South Africa";
 
 export const dynamic = "force-dynamic";
 
@@ -30,13 +30,13 @@ export default async function Page() {
         subtitle={ev.subtitle}
         date={formatEventDate(ev.starts_at)}
         time={formatEventTimeRange(ev.starts_at, ev.ends_at)}
-        venue={ev.venue ?? "Hillcrest, KZN"}
+        venue={ev.venue ?? "13 Hillfold Road, Hillcrest"}
       />
 
       <FactStrip
         date={formatEventDate(ev.starts_at)}
         time={formatEventTimeRange(ev.starts_at, ev.ends_at)}
-        venue={ev.venue ?? "Hillcrest, KZN"}
+        venue={ev.venue ?? "13 Hillfold Road, Hillcrest"}
         priceLabel={priceLabel}
         priceSet={priceSet}
         soldOut={soldOut}
@@ -49,7 +49,7 @@ export default async function Page() {
           A day where she is the centre of everything — pampered, celebrated, poured into.
         </PullQuote>
         <div className="mt-16 grid lg:grid-cols-[1fr_1.4fr] gap-12 lg:gap-20 items-start">
-          <h2 className="font-display italic text-rose-deep text-4xl sm:text-5xl leading-[1.05]">
+          <h2 className="font-display text-rose-deep text-4xl sm:text-5xl leading-[1.05]">
             A Mother&apos;s Day, refined.
           </h2>
           <div className="space-y-6 text-ink/75 text-[17px] leading-[1.85] font-light">
@@ -69,7 +69,7 @@ export default async function Page() {
       </Section>
 
       <DarkSection id="highlights" eyebrow="The Day, in Detail">
-        <h2 className="font-display italic text-cream text-5xl sm:text-7xl leading-[1] max-w-3xl">
+        <h2 className="font-display text-cream text-5xl sm:text-7xl leading-[1] max-w-3xl">
           Eight moments,
           <br />
           one afternoon.
@@ -91,7 +91,7 @@ export default async function Page() {
                   {it.n}
                 </span>
                 <div>
-                  <p className="font-display italic text-cream text-2xl">{it.t}</p>
+                  <p className="font-display text-cream text-2xl">{it.t}</p>
                   <p className="text-cream/55 text-sm mt-1 font-light">{it.d}</p>
                 </div>
               </div>
@@ -106,7 +106,7 @@ export default async function Page() {
           <div className="mt-6 flex flex-wrap items-center gap-x-12 gap-y-4">
             {["Mercedes-Benz", "Inverroche", "G.H. Mumm"].map((p, i) => (
               <span key={p} className="flex items-center gap-x-12">
-                <span className="font-display italic text-cream/90 text-3xl sm:text-4xl">{p}</span>
+                <span className="font-display text-cream/90 text-3xl sm:text-4xl">{p}</span>
                 {i < 2 ? <span aria-hidden className="text-gold/70 text-2xl">·</span> : null}
               </span>
             ))}
@@ -114,9 +114,11 @@ export default async function Page() {
         </div>
       </DarkSection>
 
+      <GallerySection />
+
       <Section id="hosted" eyebrow="Hosted by">
         <div className="grid lg:grid-cols-[1fr_1.4fr] gap-12 lg:gap-20 items-start">
-          <h2 className="font-display italic text-rose-deep text-4xl sm:text-5xl leading-[1.05]">
+          <h2 className="font-display text-rose-deep text-4xl sm:text-5xl leading-[1.05]">
             MC Khulekani Mbambo
           </h2>
           <div className="text-ink/75 text-[17px] leading-[1.85] font-light space-y-5">
@@ -137,12 +139,13 @@ export default async function Page() {
       <DarkSection id="venue" eyebrow="The Setting">
         <div className="grid lg:grid-cols-[1fr_1.2fr] gap-12 lg:gap-16 items-start">
           <div>
-            <h2 className="font-display italic text-cream text-5xl sm:text-6xl leading-[1.05]">
-              Hillcrest, KZN
+            <h2 className="font-display text-cream text-5xl sm:text-6xl leading-[1.05]">
+              13 Hillfold Road
+              <br />
+              Hillcrest
             </h2>
             <p className="mt-8 text-cream/65 text-[16px] leading-[1.85] font-light max-w-md">
-              Exact address shared with ticket holders 48 hours before the event. Plenty of
-              secure on-site parking. Wheelchair accessible.
+              Plenty of secure on-site parking. Wheelchair accessible.
             </p>
             <a
               href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(VENUE_QUERY)}`}
@@ -169,12 +172,12 @@ export default async function Page() {
 
       <Section id="tickets" eyebrow="Reserve" alt>
         <div className="text-center max-w-2xl mx-auto">
-          <h2 className="font-display italic text-rose-deep text-5xl sm:text-7xl leading-[1] mb-8">
+          <h2 className="font-display text-rose-deep text-5xl sm:text-7xl leading-[1] mb-8">
             You deserve this.
           </h2>
           <p className="text-ink/65 text-[15px] mb-12 font-light">
             {priceSet
-              ? `${formatZAR(ev.price_cents)} per guest · ${remaining} of ${ev.capacity} seats remaining`
+              ? `${formatZAR(ev.price_cents)} per guest`
               : "Pricing announcement imminent."}
           </p>
           {soldOut ? (
@@ -215,10 +218,9 @@ function CinematicHero({
     <section className="relative h-[100svh] min-h-[640px] w-full overflow-hidden bg-ink">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src="/bloom-evolve/hero-placeholder.svg"
-        alt=""
-        aria-hidden="true"
-        className="absolute inset-0 w-full h-full object-cover scale-105"
+        src="/bloom-evolve/hero.jpg"
+        alt="Bloom & Evolve — high tea spread with Mercedes-Benz"
+        className="absolute inset-0 w-full h-full object-cover object-center scale-105"
       />
       {/* cinematic gradient stack */}
       <div className="absolute inset-0 bg-gradient-to-b from-ink/40 via-ink/30 to-ink/85" />
@@ -232,24 +234,44 @@ function CinematicHero({
       <span className="absolute bottom-12 left-8 sm:left-12 w-12 h-12 border-b border-l border-gold/40" />
       <span className="absolute bottom-12 right-8 sm:right-12 w-12 h-12 border-b border-r border-gold/40" />
 
-      <div className="relative z-10 h-full flex flex-col justify-end px-6 sm:px-12 pb-16 sm:pb-24 max-w-7xl mx-auto">
-        <p className="font-caps text-gold text-[10px] sm:text-xs tracking-[0.6em] uppercase mb-6">
-          presents
-        </p>
-        <h1 className="font-display italic font-medium text-cream leading-[0.92] text-[18vw] sm:text-[12vw] lg:text-[10rem] -tracking-[0.01em]">
-          {title}
-        </h1>
-        {subtitle ? (
-          <p className="mt-6 sm:mt-8 font-caps text-cream/85 text-[11px] sm:text-[13px] tracking-[0.42em] uppercase">
-            {subtitle}
+      <div className="relative z-10 h-full flex flex-col px-6 sm:px-12 max-w-7xl mx-auto">
+        {/* Logo top of hero — sits below fixed nav */}
+        <div className="pt-28 sm:pt-32 flex justify-center">
+          <div className="relative">
+            {/* soft radial glow behind logo to blend with hero */}
+            <span
+              aria-hidden
+              className="absolute inset-0 -m-16 sm:-m-20 rounded-full bg-cream/60 blur-3xl"
+            />
+            <Logo
+              size="xl"
+              className="relative brightness-110 contrast-105 drop-shadow-[0_2px_24px_rgba(255,240,210,0.55)]"
+            />
+          </div>
+        </div>
+
+        {/* Spacer pushes title to bottom */}
+        <div className="flex-1" />
+
+        <div className="pb-16 sm:pb-24">
+          <p className="text-gold text-[10px] sm:text-xs tracking-[0.6em] uppercase mb-6 font-medium">
+            presents
           </p>
-        ) : null}
-        <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4 text-cream/85">
-          <span className="font-display italic text-xl sm:text-2xl">{date}</span>
-          <span className="hidden sm:inline-block w-1 h-1 rotate-45 bg-gold" aria-hidden />
-          <span className="font-display italic text-xl sm:text-2xl">{time}</span>
-          <span className="hidden sm:inline-block w-1 h-1 rotate-45 bg-gold" aria-hidden />
-          <span className="font-display italic text-xl sm:text-2xl">{venue}</span>
+          <h1 className="font-display font-medium text-cream leading-[0.95] text-[16vw] sm:text-[11vw] lg:text-[8.5rem] tracking-tight">
+            {title}
+          </h1>
+          {subtitle ? (
+            <p className="mt-6 sm:mt-8 text-cream/85 text-[11px] sm:text-[13px] tracking-[0.42em] uppercase font-medium">
+              {subtitle}
+            </p>
+          ) : null}
+          <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3 text-cream/85">
+            <span className="font-display text-xl sm:text-2xl">{date}</span>
+            <span className="hidden sm:inline-block w-1 h-1 rotate-45 bg-gold" aria-hidden />
+            <span className="font-display text-xl sm:text-2xl">{time}</span>
+            <span className="hidden sm:inline-block w-1 h-1 rotate-45 bg-gold" aria-hidden />
+            <span className="font-display text-xl sm:text-2xl">{venue}</span>
+          </div>
         </div>
       </div>
 
@@ -292,7 +314,7 @@ function FactStrip({
             <p className="font-caps text-rose-deep/70 text-[9px] tracking-[0.4em] uppercase">
               From
             </p>
-            <p className="font-display italic text-ink text-xl mt-1">{priceLabel}</p>
+            <p className="font-display text-ink text-xl mt-1">{priceLabel}</p>
           </div>
           {soldOut ? (
             <span className="rounded-full bg-ink text-cream font-caps text-[10px] tracking-[0.3em] uppercase px-5 py-2.5">
@@ -320,12 +342,50 @@ function FactCell({ label, value }: { label: string; value: string }) {
   return (
     <div>
       <p className="font-caps text-rose-deep/70 text-[9px] tracking-[0.4em] uppercase">{label}</p>
-      <p className="font-display italic text-ink text-lg sm:text-xl mt-1 leading-tight">{value}</p>
+      <p className="font-display text-ink text-lg sm:text-xl mt-1 leading-tight">{value}</p>
     </div>
   );
 }
 
 /* ──────────────────── SECTIONS ──────────────────── */
+
+function GallerySection() {
+  return (
+    <section id="moments" className="scroll-mt-24 py-20 sm:py-28 px-6 sm:px-12 bg-cream">
+      <div className="mx-auto max-w-6xl">
+        <div className="flex items-center gap-4 mb-10 sm:mb-14">
+          <span className="block w-8 h-px bg-gold" />
+          <p className="font-caps text-rose-deep text-[10px] tracking-[0.45em] uppercase">
+            Moments
+          </p>
+        </div>
+
+        <h2 className="font-display text-rose-deep text-4xl sm:text-5xl leading-[1.05] mb-12 max-w-3xl">
+          A glimpse of what awaits.
+        </h2>
+
+        <div className="grid sm:grid-cols-2 gap-4 sm:gap-6">
+          <figure className="relative overflow-hidden rounded-sm aspect-[3/4] sm:aspect-[4/5]">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/bloom-evolve/gallery-1.jpg"
+              alt="Guests enjoying high tea at Bloom & Evolve"
+              className="absolute inset-0 w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+            />
+          </figure>
+          <figure className="relative overflow-hidden rounded-sm aspect-[3/4] sm:aspect-[4/5] sm:mt-12">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/bloom-evolve/gallery-2.jpg"
+              alt="Mother's Day high tea with Mercedes-Benz luxury experience"
+              className="absolute inset-0 w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+            />
+          </figure>
+        </div>
+      </div>
+    </section>
+  );
+}
 
 function Section({
   id,
@@ -380,7 +440,7 @@ function DarkSection({
 
 function PullQuote({ children }: { children: React.ReactNode }) {
   return (
-    <blockquote className="font-display italic text-rose-deep text-3xl sm:text-5xl leading-[1.15] max-w-4xl">
+    <blockquote className="font-display text-rose-deep text-3xl sm:text-5xl leading-[1.15] max-w-4xl">
       &ldquo;{children}&rdquo;
     </blockquote>
   );
@@ -416,7 +476,7 @@ function PolicyDetail({ title, children }: { title: string; children: React.Reac
   return (
     <details className="group border-t border-gold/20 py-5">
       <summary className="flex items-center justify-between cursor-pointer list-none">
-        <span className="font-display italic text-ink text-xl sm:text-2xl">{title}</span>
+        <span className="font-display text-ink text-xl sm:text-2xl">{title}</span>
         <span className="text-gold text-2xl transition group-open:rotate-45">+</span>
       </summary>
       <div className="mt-5 text-ink/65 text-[15px] leading-relaxed font-light space-y-3">
@@ -452,7 +512,7 @@ function OrganiserCard() {
 function SoldOutCard() {
   return (
     <div className="rounded-sm bg-white border border-rose-soft/40 p-12 text-center">
-      <h3 className="font-display italic text-3xl text-rose-deep">Sold out</h3>
+      <h3 className="font-display text-3xl text-rose-deep">Sold out</h3>
       <p className="mt-4 text-ink/60">
         Email{" "}
         <a className="text-rose-deep underline underline-offset-4" href="mailto:tickets@sbuciechef.net">
@@ -467,7 +527,7 @@ function SoldOutCard() {
 function ComingSoonCard() {
   return (
     <div className="rounded-sm bg-white border border-rose-soft/40 p-12 text-center">
-      <h3 className="font-display italic text-3xl text-rose-deep">Tickets opening soon</h3>
+      <h3 className="font-display text-3xl text-rose-deep">Tickets opening soon</h3>
       <p className="mt-4 text-ink/60">
         Pricing announcement imminent. Email{" "}
         <a className="text-rose-deep underline underline-offset-4" href="mailto:tickets@sbuciechef.net">
@@ -489,10 +549,12 @@ function Footer() {
         <p className="font-caps text-gold text-[10px] tracking-[0.6em] uppercase">
           Celebrate · Connect · Be Pampered
         </p>
-        <p className="font-script text-cream text-5xl sm:text-7xl leading-none">
+        <p className="font-display italic text-cream text-4xl sm:text-6xl leading-tight">
           You deserve this.
         </p>
-        <Logo invert />
+        <div className="bg-cream/95 rounded-2xl p-5">
+          <Logo size="md" />
+        </div>
         <p className="text-cream/40 text-[11px] tracking-[0.3em] uppercase">
           © {new Date().getFullYear()} · Chef Sbucie Hospitality
         </p>
