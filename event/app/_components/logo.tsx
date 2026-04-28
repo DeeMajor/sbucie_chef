@@ -1,5 +1,5 @@
 type Props = {
-  size?: "sm" | "md" | "lg";
+  size?: "sm" | "md" | "lg" | "xl";
   className?: string;
 };
 
@@ -7,6 +7,7 @@ const SIZES = {
   sm: { w: 64, cls: "w-16" },
   md: { w: 96, cls: "w-24" },
   lg: { w: 144, cls: "w-36 sm:w-44" },
+  xl: { w: 224, cls: "w-44 sm:w-56" },
 } as const;
 
 /**

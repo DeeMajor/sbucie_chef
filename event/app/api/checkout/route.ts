@@ -80,6 +80,14 @@ export async function POST(req: NextRequest) {
     return NextResponse.redirect(`${home}?error=server#tickets`, 303);
   }
 
+  // Manual EFT: skip Paystack — buyer is shown bank details, admin marks paid later.
+  if ((process.env.PAYMENT_MODE ?? "paystack").toLowerCase() === "manual_eft") {
+    return NextResponse.redirect(
+      `${origin}/bloom-evolve/pay-by-eft?ref=${encodeURIComponent(reference)}`,
+      303,
+    );
+  }
+
   const callbackUrl = `${origin}/bloom-evolve/success`;
 
   // Multi-account split (when client has Paystack subaccount).
