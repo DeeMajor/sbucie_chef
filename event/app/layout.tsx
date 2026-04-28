@@ -1,23 +1,13 @@
 import type { Metadata } from "next";
-import { Inter, Fraunces, Cinzel, Pinyon_Script } from "next/font/google";
+import { Inter, Playfair_Display } from "next/font/google";
 import "./globals.css";
 
 const sans = Inter({ variable: "--font-sans", subsets: ["latin"] });
-const display = Fraunces({
+const display = Playfair_Display({
   variable: "--font-display",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
   style: ["normal", "italic"],
-  axes: ["opsz", "SOFT"],
-});
-const caps = Cinzel({
-  variable: "--font-caps",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-});
-const script = Pinyon_Script({
-  variable: "--font-script",
-  subsets: ["latin"],
-  weight: ["400"],
 });
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://sbuciechef.net";
@@ -39,7 +29,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html
       lang="en"
-      className={`${sans.variable} ${display.variable} ${caps.variable} ${script.variable} h-full antialiased`}
+      className={`${sans.variable} ${display.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-cream text-ink">{children}</body>
     </html>

@@ -1,42 +1,27 @@
 type Props = {
   size?: "sm" | "md" | "lg";
-  invert?: boolean;
   className?: string;
 };
 
+const SIZES = {
+  sm: { w: 64, cls: "w-16" },
+  md: { w: 96, cls: "w-24" },
+  lg: { w: 144, cls: "w-36 sm:w-44" },
+} as const;
+
 /**
- * Chef Sbucie Hospitality wordmark (placeholder).
- * Minimal two-tier lockup. Replace component body with `<img>` once the
- * real logo asset is dropped into public/.
+ * Chef Sbucie Hospitality logo (public/logo.png — transparent background).
  */
-export function Logo({ size = "md", invert = false, className = "" }: Props) {
-  const tone = invert ? "text-cream" : "text-rose-deep";
-  const subTone = invert ? "text-cream/55" : "text-ink/55";
-
-  const wordSize =
-    size === "lg"
-      ? "text-4xl sm:text-5xl"
-      : size === "md"
-        ? "text-2xl sm:text-3xl"
-        : "text-xl";
-  const subSize =
-    size === "lg" ? "text-[11px]" : size === "md" ? "text-[9px] sm:text-[10px]" : "text-[8px]";
-
+export function Logo({ size = "md", className = "" }: Props) {
+  const s = SIZES[size];
   return (
-    <span
-      className={`inline-flex flex-col items-center leading-none select-none ${className}`}
-      aria-label="Chef Sbucie Hospitality"
-    >
-      <span
-        className={`font-display italic font-medium ${tone} ${wordSize} tracking-tight whitespace-nowrap`}
-      >
-        Chef Sbucie
-      </span>
-      <span
-        className={`font-caps ${subTone} ${subSize} tracking-[0.55em] uppercase mt-2 sm:mt-2.5`}
-      >
-        Hospitality
-      </span>
-    </span>
+    /* eslint-disable-next-line @next/next/no-img-element */
+    <img
+      src="/bloom-evolve/logo.png"
+      alt="Chef Sbucie Hospitality"
+      width={s.w}
+      height={s.w}
+      className={`${s.cls} h-auto select-none ${className}`}
+    />
   );
 }

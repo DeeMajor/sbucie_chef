@@ -1,0 +1,6 @@
+# Source/raw assets — only optimized copies in event/public/ and root logo.png are tracked
+pictures/
+
+# Local OS clutter
+.DS_Store
+Thumbs.db

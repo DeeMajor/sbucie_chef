@@ -114,6 +114,8 @@ export default async function Page() {
         </div>
       </DarkSection>
 
+      <GallerySection />
+
       <Section id="hosted" eyebrow="Hosted by">
         <div className="grid lg:grid-cols-[1fr_1.4fr] gap-12 lg:gap-20 items-start">
           <h2 className="font-display italic text-rose-deep text-4xl sm:text-5xl leading-[1.05]">
@@ -215,10 +217,9 @@ function CinematicHero({
     <section className="relative h-[100svh] min-h-[640px] w-full overflow-hidden bg-ink">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src="/bloom-evolve/hero-placeholder.svg"
-        alt=""
-        aria-hidden="true"
-        className="absolute inset-0 w-full h-full object-cover scale-105"
+        src="/bloom-evolve/hero.jpg"
+        alt="Bloom & Evolve — high tea spread with Mercedes-Benz"
+        className="absolute inset-0 w-full h-full object-cover object-center scale-105"
       />
       {/* cinematic gradient stack */}
       <div className="absolute inset-0 bg-gradient-to-b from-ink/40 via-ink/30 to-ink/85" />
@@ -326,6 +327,44 @@ function FactCell({ label, value }: { label: string; value: string }) {
 }
 
 /* ──────────────────── SECTIONS ──────────────────── */
+
+function GallerySection() {
+  return (
+    <section id="moments" className="scroll-mt-24 py-20 sm:py-28 px-6 sm:px-12 bg-cream">
+      <div className="mx-auto max-w-6xl">
+        <div className="flex items-center gap-4 mb-10 sm:mb-14">
+          <span className="block w-8 h-px bg-gold" />
+          <p className="font-caps text-rose-deep text-[10px] tracking-[0.45em] uppercase">
+            Moments
+          </p>
+        </div>
+
+        <h2 className="font-display italic text-rose-deep text-4xl sm:text-5xl leading-[1.05] mb-12 max-w-3xl">
+          A glimpse of what awaits.
+        </h2>
+
+        <div className="grid sm:grid-cols-2 gap-4 sm:gap-6">
+          <figure className="relative overflow-hidden rounded-sm aspect-[3/4] sm:aspect-[4/5]">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/bloom-evolve/gallery-1.jpg"
+              alt="Guests enjoying high tea at Bloom & Evolve"
+              className="absolute inset-0 w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+            />
+          </figure>
+          <figure className="relative overflow-hidden rounded-sm aspect-[3/4] sm:aspect-[4/5] sm:mt-12">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/bloom-evolve/gallery-2.jpg"
+              alt="Mother's Day high tea with Mercedes-Benz luxury experience"
+              className="absolute inset-0 w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+            />
+          </figure>
+        </div>
+      </div>
+    </section>
+  );
+}
 
 function Section({
   id,
@@ -492,7 +531,9 @@ function Footer() {
         <p className="font-script text-cream text-5xl sm:text-7xl leading-none">
           You deserve this.
         </p>
-        <Logo invert />
+        <div className="bg-cream/95 rounded-2xl p-5">
+          <Logo size="md" />
+        </div>
         <p className="text-cream/40 text-[11px] tracking-[0.3em] uppercase">
           © {new Date().getFullYear()} · Chef Sbucie Hospitality
         </p>
