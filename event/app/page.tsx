@@ -8,7 +8,7 @@ import { CinematicNav } from "./_components/cinematic-nav";
 import { Logo } from "./_components/logo";
 
 const EVENT_SLUG = process.env.NEXT_PUBLIC_EVENT_SLUG ?? "bloom-evolve";
-const VENUE_QUERY = "Hillcrest, KwaZulu-Natal, South Africa";
+const VENUE_QUERY = "13 Hillfold Road, Hillcrest, KwaZulu-Natal, South Africa";
 
 export const dynamic = "force-dynamic";
 
@@ -30,13 +30,13 @@ export default async function Page() {
         subtitle={ev.subtitle}
         date={formatEventDate(ev.starts_at)}
         time={formatEventTimeRange(ev.starts_at, ev.ends_at)}
-        venue={ev.venue ?? "Hillcrest, KZN"}
+        venue={ev.venue ?? "13 Hillfold Road, Hillcrest"}
       />
 
       <FactStrip
         date={formatEventDate(ev.starts_at)}
         time={formatEventTimeRange(ev.starts_at, ev.ends_at)}
-        venue={ev.venue ?? "Hillcrest, KZN"}
+        venue={ev.venue ?? "13 Hillfold Road, Hillcrest"}
         priceLabel={priceLabel}
         priceSet={priceSet}
         soldOut={soldOut}
@@ -140,11 +140,12 @@ export default async function Page() {
         <div className="grid lg:grid-cols-[1fr_1.2fr] gap-12 lg:gap-16 items-start">
           <div>
             <h2 className="font-display text-cream text-5xl sm:text-6xl leading-[1.05]">
-              Hillcrest, KZN
+              13 Hillfold Road
+              <br />
+              Hillcrest
             </h2>
             <p className="mt-8 text-cream/65 text-[16px] leading-[1.85] font-light max-w-md">
-              Exact address shared with ticket holders 48 hours before the event. Plenty of
-              secure on-site parking. Wheelchair accessible.
+              Plenty of secure on-site parking. Wheelchair accessible.
             </p>
             <a
               href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(VENUE_QUERY)}`}
@@ -176,7 +177,7 @@ export default async function Page() {
           </h2>
           <p className="text-ink/65 text-[15px] mb-12 font-light">
             {priceSet
-              ? `${formatZAR(ev.price_cents)} per guest · ${remaining} of ${ev.capacity} seats remaining`
+              ? `${formatZAR(ev.price_cents)} per guest`
               : "Pricing announcement imminent."}
           </p>
           {soldOut ? (
@@ -240,11 +241,11 @@ function CinematicHero({
             {/* soft radial glow behind logo to blend with hero */}
             <span
               aria-hidden
-              className="absolute inset-0 -m-12 sm:-m-16 rounded-full bg-cream/35 blur-3xl"
+              className="absolute inset-0 -m-16 sm:-m-20 rounded-full bg-cream/60 blur-3xl"
             />
             <Logo
               size="xl"
-              className="relative opacity-70 drop-shadow-[0_4px_18px_rgba(0,0,0,0.4)]"
+              className="relative brightness-110 contrast-105 drop-shadow-[0_2px_24px_rgba(255,240,210,0.55)]"
             />
           </div>
         </div>

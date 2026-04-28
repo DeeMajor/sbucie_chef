@@ -34,7 +34,8 @@ create table if not exists orders (
   dev_fee_cents int not null default 0,
   client_net_cents int not null default 0,
   fee_bps_at_sale int not null default 0,
-  paystack_reference text unique,
+  gateway_reference text unique,
+  pf_payment_id text,
   status text not null default 'pending',
   created_at timestamptz not null default now(),
   paid_at timestamptz,
@@ -46,10 +47,22 @@ alter table orders add column if not exists attendee_names jsonb not null defaul
 alter table orders add column if not exists dev_fee_cents int not null default 0;
 alter table orders add column if not exists client_net_cents int not null default 0;
 alter table orders add column if not exists fee_bps_at_sale int not null default 0;
-alter table orders add column if not exists paystack_reference text unique;
+alter table orders add column if not exists gateway_reference text unique;
+alter table orders add column if not exists pf_payment_id text;
 alter table orders add column if not exists email_sent_at timestamptz;
 alter table orders drop column if exists stripe_session_id;
 alter table orders drop column if exists stripe_payment_intent_id;
+-- Migrate from earlier Paystack column name
+do $$
+begin
+  if exists (
+    select 1 from information_schema.columns
+    where table_name = 'orders' and column_name = 'paystack_reference'
+  ) then
+    update orders set gateway_reference = paystack_reference where gateway_reference is null;
+    alter table orders drop column paystack_reference;
+  end if;
+end $$;
 
 -- Payouts to client (manual EFT logged here for accounting)
 create table if not exists payouts (
@@ -67,7 +80,7 @@ create index if not exists payouts_event_idx on payouts(event_id);
 alter table payouts enable row level security;
 
 create index if not exists orders_event_status_idx on orders(event_id, status);
-create index if not exists orders_paystack_ref_idx on orders(paystack_reference);
+create index if not exists orders_gateway_ref_idx on orders(gateway_reference);
 
 create table if not exists tickets (
   id uuid primary key default gen_random_uuid(),
@@ -108,7 +121,7 @@ values (
   'A Mother''s Day Experience by Chef Sbucie',
   '2026-05-09 10:00:00+02',
   '2026-05-09 16:00:00+02',
-  'Hillcrest, KZN',
+  '13 Hillfold Road, Hillcrest',
   0,
   'zar',
   100

@@ -1,6 +1,6 @@
 # Bloom & Evolve — ticketing subapp
 
-Next.js 16 subapp served at `sbuciechef.net/bloom-evolve`. Paystack (ZAR) + Supabase + Resend (email) + QR check-in.
+Next.js 16 subapp served at `sbuciechef.net/bloom-evolve`. PayFast (ZAR) + Supabase + Resend (email) + QR check-in.
 
 ## One-time setup
 
@@ -14,16 +14,20 @@ Next.js 16 subapp served at `sbuciechef.net/bloom-evolve`. Paystack (ZAR) + Supa
    update events set price_cents = 75000 where slug = 'bloom-evolve'; -- R750
    ```
 
-### 2. Paystack account (SA, ZAR)
+### 2. PayFast account (SA, ZAR)
 
-1. Sign up at https://dashboard.paystack.com (country: South Africa)
-2. Toggle **Test mode** ON
-3. Settings → API Keys & Webhooks → copy:
-   - `Test Secret Key` → `PAYSTACK_SECRET_KEY`
-   - `Test Public Key` → `NEXT_PUBLIC_PAYSTACK_PUBLIC_KEY`
-4. Set webhook URL (test + live):
-   - `https://sbuciechef.net/bloom-evolve/api/webhooks/paystack`
-   - Signature uses `PAYSTACK_SECRET_KEY` (no separate `whsec_`)
+Sandbox (default — works out of the box, no signup):
+
+- `PAYFAST_SANDBOX=true`
+- Public sandbox merchant pre-wired: `10040012` / `6uzyr3x5ob01p` / passphrase `Sandisthesplitofthesea`
+- Sandbox checkout URL: `https://sandbox.payfast.co.za/eng/process`
+
+Live:
+
+1. Register at https://www.payfast.co.za/registration
+2. Settings → Integration → copy `Merchant ID`, `Merchant Key`, set a `Passphrase`
+3. Set ITN URL: `https://sbuciechef.net/bloom-evolve/api/webhooks/payfast`
+4. In `.env.production`: `PAYFAST_SANDBOX=false` and fill in real creds.
 
 ### 3. Resend (email)
 
@@ -41,9 +45,8 @@ cp .env.example .env.local
 ### 5. Production env (on VPS)
 
 ```bash
-# After cloning repo to /var/www/chefsbucie
 cp /var/www/chefsbucie/event/.env.example /var/www/chefsbucie/event/.env.production
-nano /var/www/chefsbucie/event/.env.production   # fill in values
+nano /var/www/chefsbucie/event/.env.production
 ```
 
 Set `NEXT_PUBLIC_SITE_URL=https://sbuciechef.net`.
@@ -55,11 +58,13 @@ npm run dev
 # → http://localhost:3000/bloom-evolve
 ```
 
-For Paystack webhook locally (optional — success page has fulfilment fallback):
+PayFast ITN locally (sandbox sends ITN to your `notify_url` — needs public URL):
 ```bash
 npx localtunnel --port 3000
-# Paste tunnel URL in Paystack dashboard test webhook field
+# Set NEXT_PUBLIC_SITE_URL to the tunnel URL so notify_url resolves publicly.
 ```
+
+If you skip the tunnel: success page polls DB; admin can manually mark paid via dashboard.
 
 ## Deploy
 
@@ -68,23 +73,18 @@ npx localtunnel --port 3000
 bash /var/www/chefsbucie/deploy.sh -d sbuciechef.net -s
 ```
 
-The script:
-- pulls latest code
-- installs deps + builds Next.js
-- starts/restarts PM2 process `bloom-evolve` on port 3001
-- writes Nginx config that proxies `/bloom-evolve/*` to PM2 and serves the static site at `/`
-
 ## Routes
 
 | Path | Purpose |
 |---|---|
 | `/bloom-evolve` | Public landing + buy tickets |
-| `/bloom-evolve/success?reference=…` | Post-payment confirmation (with fulfilment fallback) |
+| `/bloom-evolve/success?ref=…` | Post-payment confirmation (polls DB) |
+| `/bloom-evolve/pay-by-eft?ref=…` | Manual EFT instructions (when `PAYMENT_MODE=manual_eft`) |
 | `/bloom-evolve/tickets/<token>` | Single ticket QR view (linked from email) |
 | `/bloom-evolve/scan` | Door scanner PWA (passcode-protected) |
 | `/bloom-evolve/admin` | Sales dashboard (passcode-protected) |
-| `/bloom-evolve/api/checkout` | POST: form → Paystack initialize |
-| `/bloom-evolve/api/webhooks/paystack` | POST: Paystack → issue tickets + email |
+| `/bloom-evolve/api/checkout` | POST: form → renders auto-submit form to PayFast |
+| `/bloom-evolve/api/webhooks/payfast` | POST: PayFast ITN → issue tickets + email |
 | `/bloom-evolve/api/checkin` | POST: scanner → mark ticket used |
 
 ## Door check-in workflow
@@ -103,4 +103,4 @@ No deploy needed — page is `force-dynamic`.
 
 ## Dev fee
 
-15% (configurable via `events.dev_fee_bps` or `DEV_FEE_BPS` env). Tracked per order. Dashboard shows gross / dev fee / client net / outstanding payouts. Set `PAYSTACK_SPLIT_CODE` or `PAYSTACK_SUBACCOUNT_CODE` to auto-split via Paystack.
+15% (configurable via `events.dev_fee_bps` or `DEV_FEE_BPS` env). Tracked per order. Dashboard shows gross / dev fee / client net / outstanding payouts. PayFast doesn't have native multi-recipient splits like Paystack — payouts to client are recorded manually via admin dashboard.

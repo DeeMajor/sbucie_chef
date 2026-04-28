@@ -20,7 +20,7 @@ type OrderRow = {
   status: string;
   created_at: string;
   paid_at: string | null;
-  paystack_reference: string | null;
+  gateway_reference: string | null;
 };
 
 type PayoutRow = {
@@ -45,7 +45,7 @@ export default async function AdminDashboard() {
     sb
       .from("orders")
       .select(
-        "id, buyer_name, buyer_email, buyer_phone, qty, total_cents, dev_fee_cents, client_net_cents, status, created_at, paid_at, paystack_reference",
+        "id, buyer_name, buyer_email, buyer_phone, qty, total_cents, dev_fee_cents, client_net_cents, status, created_at, paid_at, gateway_reference",
       )
       .eq("event_id", ev.id)
       .order("created_at", { ascending: false })
@@ -264,9 +264,9 @@ export default async function AdminDashboard() {
                       <StatusPill status={o.status} />
                     </Td>
                     <Td className="text-right">
-                      {o.status !== "paid" && o.paystack_reference ? (
+                      {o.status !== "paid" && o.gateway_reference ? (
                         <form action={markOrderPaid} className="inline">
-                          <input type="hidden" name="reference" value={o.paystack_reference} />
+                          <input type="hidden" name="reference" value={o.gateway_reference} />
                           <button
                             type="submit"
                             className="rounded-full bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-1 text-[10px] tracking-[0.18em] uppercase"

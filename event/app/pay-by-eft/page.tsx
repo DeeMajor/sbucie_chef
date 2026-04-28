@@ -13,8 +13,8 @@ export default async function PayByEft({ searchParams }: Props) {
   const sb = supabaseAdmin();
   const { data: order } = await sb
     .from("orders")
-    .select("buyer_email, buyer_name, qty, total_cents, paystack_reference, status")
-    .eq("paystack_reference", ref)
+    .select("buyer_email, buyer_name, qty, total_cents, gateway_reference, status")
+    .eq("gateway_reference", ref)
     .maybeSingle();
 
   if (!order) redirect("/");

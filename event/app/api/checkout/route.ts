@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { z } from "zod";
-import { initializeTransaction, newReference } from "@/lib/paystack";
+import { buildCheckoutFields, newPaymentId, processUrl } from "@/lib/payfast";
 import { getEventBySlug, getInventory, supabaseAdmin } from "@/lib/supabase";
 import { resolveBps, splitFee } from "@/lib/fee";
 
@@ -15,9 +15,6 @@ const Schema = z.object({
 });
 
 function publicOrigin(req: NextRequest): string {
-  // Prefer explicit public site URL over req.url, which behind a reverse proxy
-  // can resolve to the internal upstream (e.g. localhost:3041) instead of the
-  // public domain.
   return (process.env.NEXT_PUBLIC_SITE_URL ?? new URL(req.url).origin).replace(/\/$/, "");
 }
 
@@ -54,7 +51,7 @@ export async function POST(req: NextRequest) {
 
   const total_cents = ev.price_cents * parsed.data.qty;
   const fee = splitFee(total_cents, resolveBps(ev.dev_fee_bps));
-  const reference = newReference();
+  const reference = newPaymentId();
 
   const sb = supabaseAdmin();
   const { data: order, error: orderErr } = await sb
@@ -70,7 +67,7 @@ export async function POST(req: NextRequest) {
       dev_fee_cents: fee.dev_fee_cents,
       client_net_cents: fee.client_net_cents,
       fee_bps_at_sale: fee.bps,
-      paystack_reference: reference,
+      gateway_reference: reference,
       status: "pending",
     })
     .select("id")
@@ -80,55 +77,54 @@ export async function POST(req: NextRequest) {
     return NextResponse.redirect(`${home}?error=server#tickets`, 303);
   }
 
-  // Manual EFT: skip Paystack — buyer is shown bank details, admin marks paid later.
-  if ((process.env.PAYMENT_MODE ?? "paystack").toLowerCase() === "manual_eft") {
+  // Manual EFT: skip gateway — buyer is shown bank details, admin marks paid later.
+  if ((process.env.PAYMENT_MODE ?? "payfast").toLowerCase() === "manual_eft") {
     return NextResponse.redirect(
       `${origin}/bloom-evolve/pay-by-eft?ref=${encodeURIComponent(reference)}`,
       303,
     );
   }
 
-  const callbackUrl = `${origin}/bloom-evolve/success`;
-
-  // Multi-account split (when client has Paystack subaccount).
-  // Two ways to wire dev fee → platform:
-  //  1. PAYSTACK_SPLIT_CODE: pre-built split (dashboard → Splits) — preferred for fixed %
-  //  2. PAYSTACK_SUBACCOUNT_CODE + transaction_charge: route to client subaccount,
-  //     deduct dev_fee_cents to platform.
-  const splitCode = process.env.PAYSTACK_SPLIT_CODE?.trim() || null;
-  const subaccount = process.env.PAYSTACK_SUBACCOUNT_CODE?.trim() || null;
-
+  let fields: Record<string, string>;
   try {
-    const init = await initializeTransaction({
-      email: parsed.data.buyer_email,
+    fields = buildCheckoutFields({
       amount_cents: total_cents,
-      reference,
-      callback_url: callbackUrl,
-      currency: ev.currency.toUpperCase() === "ZAR" ? "ZAR" : "ZAR",
-      metadata: {
-        order_id: order.id,
-        event_id: ev.id,
-        event_slug: ev.slug,
-        qty: parsed.data.qty,
-        custom_fields: [
-          { display_name: "Event", variable_name: "event", value: ev.title },
-          { display_name: "Guests", variable_name: "qty", value: String(parsed.data.qty) },
-        ],
-      },
-      ...(splitCode
-        ? { split_code: splitCode }
-        : subaccount
-          ? {
-              subaccount,
-              transaction_charge: fee.dev_fee_cents,
-              bearer: "account",
-            }
-          : {}),
+      m_payment_id: reference,
+      item_name: ev.title,
+      item_description: `${parsed.data.qty} ticket${parsed.data.qty > 1 ? "s" : ""}`,
+      buyer_email: parsed.data.buyer_email,
+      buyer_name: parsed.data.buyer_name,
+      return_url: `${origin}/bloom-evolve/success?ref=${encodeURIComponent(reference)}`,
+      cancel_url: `${home}?error=cancelled#tickets`,
+      notify_url: `${(process.env.PAYFAST_NOTIFY_URL_BASE ?? origin).replace(/\/$/, "")}/bloom-evolve/api/webhooks/payfast`,
+      custom_str1: order.id,
     });
-
-    return NextResponse.redirect(init.authorization_url, 303);
   } catch (err) {
-    console.error("paystack init failed", err);
+    console.error("payfast build fields failed", err);
     return NextResponse.redirect(`${home}?error=server#tickets`, 303);
   }
+
+  // Render auto-submitting HTML form posting to PayFast.
+  const action = processUrl();
+  const inputs = Object.entries(fields)
+    .map(
+      ([k, v]) =>
+        `<input type="hidden" name="${escapeHtml(k)}" value="${escapeHtml(v)}" />`,
+    )
+    .join("");
+  const html = `<!doctype html><html><head><meta charset="utf-8"><title>Redirecting…</title></head><body style="font-family:system-ui;background:#fbf6ec;color:#3a2820;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;"><form id="pf" method="post" action="${escapeHtml(action)}">${inputs}<noscript><button type="submit">Continue to PayFast</button></noscript></form><p style="opacity:.7">Redirecting to PayFast…</p><script>document.getElementById('pf').submit();</script></body></html>`;
+
+  return new NextResponse(html, {
+    status: 200,
+    headers: { "content-type": "text/html; charset=utf-8" },
+  });
+}
+
+function escapeHtml(s: string): string {
+  return s
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
 }
