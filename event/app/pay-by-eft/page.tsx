@@ -24,12 +24,17 @@ export default async function PayByEft({ searchParams }: Props) {
   const accountNumber = process.env.EFT_ACCOUNT_NUMBER ?? "—";
   const branch = process.env.EFT_BRANCH_CODE ?? "—";
   const prefix = process.env.EFT_REFERENCE_PREFIX ?? "Bloom";
-  const contact = process.env.EFT_NOTE_EMAIL ?? "chef_sbucie@icloud.com";
   // Buyer-facing reference: "Bloom <FirstName>" — easy to type at the bank.
   // Server-side we still match orders by gateway_reference, so any minor
   // typing variation by the buyer is not a hard match — admin reconciles on POP.
   const firstName = (order.buyer_name ?? "").trim().split(/\s+/)[0] ?? "";
   const ourRef = firstName ? `${prefix} ${firstName}` : prefix;
+
+  // WhatsApp contact for proof of payment + ticket delivery.
+  const waNumber = process.env.WHATSAPP_NUMBER ?? "27763041393"; // E.164 no +
+  const waDisplay = "076 304 1393";
+  const waMessage = `Hi, I've made payment for Bloom & Evolve. Reference: ${ourRef}. Proof of payment attached.`;
+  const waLink = `https://wa.me/${waNumber}?text=${encodeURIComponent(waMessage)}`;
 
   const isPaid = order.status === "paid";
 
@@ -78,19 +83,39 @@ export default async function PayByEft({ searchParams }: Props) {
               After payment
             </p>
             <p className="text-ink/70 text-sm leading-relaxed">
-              Email your proof of payment to{" "}
-              <a className="text-rose-deep underline underline-offset-4" href={`mailto:${contact}?subject=Bloom%20%26%20Evolve%20payment%20${ourRef}`}>
-                {contact}
+              WhatsApp your proof of payment to{" "}
+              <a
+                className="text-rose-deep underline underline-offset-4"
+                href={waLink}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {waDisplay}
               </a>{" "}
-              with reference <span className="font-mono">{ourRef}</span> in the subject. Tickets
-              are sent to <span className="text-ink font-medium">{order.buyer_email}</span> within
-              one business day of confirming payment.
+              with reference <span className="font-mono">{ourRef}</span>. Your tickets are sent
+              to you on WhatsApp once payment is confirmed.
             </p>
+            <a
+              href={waLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#25D366] hover:bg-[#1eb558] text-white text-sm font-medium px-5 py-2.5 transition"
+            >
+              <svg
+                aria-hidden
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                className="w-4 h-4 fill-current"
+              >
+                <path d="M20.52 3.48A11.94 11.94 0 0 0 12 0C5.37 0 .04 5.33.04 11.96c0 2.11.55 4.17 1.6 5.99L0 24l6.2-1.62a11.94 11.94 0 0 0 5.8 1.48h.01c6.62 0 11.96-5.33 11.96-11.96 0-3.19-1.24-6.19-3.45-8.42ZM12.01 21.8h-.01a9.86 9.86 0 0 1-5.02-1.37l-.36-.21-3.68.96.98-3.59-.23-.37a9.85 9.85 0 0 1-1.5-5.27c0-5.45 4.43-9.88 9.88-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.9 6.99c0 5.45-4.43 9.84-9.95 9.84Zm5.42-7.36c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.66.15-.2.3-.76.97-.93 1.16-.17.2-.34.22-.64.07-.3-.15-1.27-.47-2.42-1.49-.9-.8-1.5-1.79-1.67-2.09-.17-.3-.02-.46.13-.61.13-.13.3-.34.45-.5.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.66-1.6-.91-2.19-.24-.58-.49-.5-.66-.51l-.56-.01c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49 0 1.46 1.06 2.88 1.21 3.08.15.2 2.09 3.18 5.08 4.46.71.3 1.27.49 1.7.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.34Z" />
+              </svg>
+              Open WhatsApp
+            </a>
           </div>
 
           {isPaid ? (
             <p className="mt-8 text-center text-emerald-700 font-medium">
-              ✓ Payment received — check your inbox for tickets.
+              ✓ Payment received — tickets coming to you on WhatsApp.
             </p>
           ) : null}
         </div>
